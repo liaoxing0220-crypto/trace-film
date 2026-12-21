@@ -1,0 +1,4 @@
+interface:
+  display_name: "实景描线短片 · 一锤一镰"
+  short_description: "从真实物件的轮廓出发，用运镜和匹配剪辑让图形逐笔成形"
+  default_prompt: "用 $trace-film 参考《一锤一镰》的镜头和运镜，让新主题的符号从真实场景里逐步显现。"
