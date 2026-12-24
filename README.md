@@ -10,13 +10,17 @@
 
 ### 看案例
 
-- **《一锤一镰》**。焊条、钢缆和锻件接力画出锤头，砂轮、飞轮和田间车辙续出镰刀弧线。[导演笔记](trace-film/references/directing.md) · [三层对照视频](trace-film/references/study.mp4) · [43 镜镜头表](trace-film/references/shots.csv)
+- **《一锤一镰》**。焊条、钢缆和锻件接力画出锤头，砂轮、飞轮和田间车辙续出镰刀弧线。[导演笔记](trace-film/references/directing.md) · [三层对照视频（Release 下载）](https://github.com/liaoxing0220-crypto/trace-film/releases/download/v1.0-media/study.mp4) · [43 镜镜头表](trace-film/references/shots.csv)
 - **《18 点 09 分》**。8 秒方屏试片。砂轮和飞轮接成表盘，斜钢缆和吊钩垂线接出两根指针。[试片](examples/clock-1809.mp4) · [五镜预演配置](trace-film/assets/clock/plan.json)
-- 克隆或下载仓库后，用本地浏览器打开 [逐镜参考页](trace-film/references/study.html)。可以慢放、逐帧查看、单镜循环，在成片、底片和轮廓之间切换。
+- 需要逐帧对照时，先从 [v1.0-media Release](https://github.com/liaoxing0220-crypto/trace-film/releases/download/v1.0-media/study.mp4) 下载 `study.mp4` 放进 `trace-film/references/` 目录，再用本地浏览器打开 [逐镜参考页](trace-film/references/study.html)。可以慢放、逐帧查看、单镜循环，在成片、底片和轮廓之间切换。
 
-### 在 Codex 里用
+### 安装技能
 
-把仓库内的整个 `trace-film/` 文件夹放在个人 Codex 的 `skills/` 目录下。默认路径为 `~/.codex/skills/trace-film/`。保留目录结构，技能会按需读取分镜、逐帧运镜、素材署名和预演配置。
+把仓库内的整个 `trace-film/` 文件夹放到对应 Agent 平台的 `skills/` 目录下，保留完整目录结构以便按需读取分镜、逐帧运镜、素材署名和预演配置：
+
+- **Codex**：`~/.codex/skills/trace-film/`
+- **Claude Code**：`~/.claude/skills/trace-film/`
+- **Antigravity**：`~/.gemini/config/skills/trace-film/`
 
 > 用 $trace-film 做一支 15 秒竖屏《回家》。让衣架、门框和亮窗逐步拼出一间屋子，先给三个实物能接上的转场。
 
@@ -34,9 +38,9 @@ python3 -B trace-film/scripts/trace.py trace-film/assets/clock/plan.json --width
 
 也可以安装 `numpy opencv-python-headless imageio-ffmpeg`，由脚本调用 Python 包附带的 FFmpeg。[完整用法](trace-film/references/render.md)
 
-### 素材出处
+### 许可与素材出处
 
-参考片混合纪实摄影和生成画面。照片有裁切、调色或翻转，沿用各素材原有许可。参见 [原片署名](trace-film/references/credits.txt) 和 [时钟试片署名](trace-film/assets/clock/credits.txt)。
+本仓库中的代码与技能说明按 [MIT 许可](LICENSE) 发布。`references/` 与 `examples/` 内的参考视频和图片混合了第三方纪实摄影与生成画面，不适用 MIT 许可；照片经过裁切、调色或翻转，均沿用各自原始许可（其中包含 CC BY-SA 许可照片，相关衍生视频需按相同方式共享）。参见 [原片署名](trace-film/references/credits.txt) 和 [时钟试片署名](trace-film/assets/clock/credits.txt)。
 
 ## English
 
@@ -44,13 +48,17 @@ Trace Film is a Codex skill for short films where a symbol takes shape across li
 
 ### Watch the examples
 
-- **One Hammer, One Sickle**. A welding rod, a steel cable, and forged steel trace the hammer. A grinding wheel, a flywheel, and tracks in a field carry the curve of the sickle. [Director’s notes in Chinese](trace-film/references/directing.md) · [Three-layer comparison video](trace-film/references/study.mp4) · [43-shot breakdown](trace-film/references/shots.csv)
+- **One Hammer, One Sickle**. A welding rod, a steel cable, and forged steel trace the hammer. A grinding wheel, a flywheel, and tracks in a field carry the curve of the sickle. [Director’s notes in Chinese](trace-film/references/directing.md) · [Three-layer comparison video (Release download)](https://github.com/liaoxing0220-crypto/trace-film/releases/download/v1.0-media/study.mp4) · [43-shot breakdown](trace-film/references/shots.csv)
 - **18:09**. This eight-second square study builds a clock from a grinding wheel, a flywheel, a diagonal cable, and a hanging hook. [Watch the study](examples/clock-1809.mp4) · [Five-shot plan](trace-film/assets/clock/plan.json)
-- Clone or download the repository and open the [shot player](trace-film/references/study.html) in a local browser. Slow down, step frame by frame, loop a shot, or switch between the finished image, clean plate, and line layer.
+- For frame-by-frame inspection, download `study.mp4` from the [v1.0-media Release](https://github.com/liaoxing0220-crypto/trace-film/releases/download/v1.0-media/study.mp4) into `trace-film/references/`, then open the [shot player](trace-film/references/study.html) in a local browser. Slow down, step frame by frame, loop a shot, or switch between the finished image, clean plate, and line layer.
 
-### Use it in Codex
+### Install the skill
 
-Copy the entire `trace-film/` folder into your personal Codex `skills/` directory. The default location is `~/.codex/skills/trace-film/`. Keep its folder structure so Codex can find the shot breakdowns, frame-by-frame camera data, media credits, and example plan.
+Copy the entire `trace-film/` folder into your agent platform's `skills/` directory, keeping its folder structure so the agent can load the shot breakdowns, frame-by-frame camera data, media credits, and example plan on demand:
+
+- **Codex**: `~/.codex/skills/trace-film/`
+- **Claude Code**: `~/.claude/skills/trace-film/`
+- **Antigravity**: `~/.gemini/config/skills/trace-film/`
 
 > Use $trace-film to storyboard a 15-second vertical film about coming home. Let a clothes hanger, a doorframe, and a lit window build the outline of a house. Start with three cuts that match real objects.
 
@@ -68,6 +76,6 @@ python3 -B trace-film/scripts/trace.py trace-film/assets/clock/plan.json --width
 
 You can also install `numpy opencv-python-headless imageio-ffmpeg` to use the bundled FFmpeg binary. [Renderer guide in Chinese](trace-film/references/render.md)
 
-### Media credits
+### License & media credits
 
-The main reference combines documentary photography and generated imagery. Some photos have been cropped, graded, or flipped. Each photo retains its original license. [Main reference credits](trace-film/references/credits.txt) · [Clock study credits](trace-film/assets/clock/credits.txt)
+Code and skill documentation in this repository are released under the [MIT License](LICENSE). Reference videos and images under `references/` and `examples/` include third-party documentary photography and generated imagery and are **not** covered by MIT; cropped, graded, or flipped photos retain their original licenses (including CC BY-SA works, so derivative videos using them must be shared under a compatible license). See [Main reference credits](trace-film/references/credits.txt) and [Clock study credits](trace-film/assets/clock/credits.txt).
